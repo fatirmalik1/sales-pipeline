@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Facilitator-only files, deliberately kept out of the public repo and its
+# history. Drop your real copies (from 09-session-05/facilitator-only/) into
+# this directory before rehearsing — gitignore keeps them untracked (so
+# `git status` stays clean) and protects them from reset_demo.sh's own
+# `git clean -fd` (which never removes gitignored files without -x).
+ralph_loop.sh
+reset_demo.sh
+SANDBOX-SETUP.md

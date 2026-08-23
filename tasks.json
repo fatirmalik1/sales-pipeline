@@ -1,0 +1,18 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Fix the duplicate-revenue bug",
+      "description": "Running `python pipeline/run_pipeline.py` followed by `python checks/quality_checks.py` currently fails several data-quality checks: row counts and total revenue in data/analytics/daily_sales.csv are both wrong, some order_ids appear twice, and data/raw/incoming/ never ends up empty. Diagnose the root cause in pipeline/, fix it, and repair any already-corrupted rows in data/analytics/daily_sales.csv so a fresh run passes cleanly.",
+      "verify": "python checks/quality_checks.py exits 0 and prints ALL CHECKS PASSED",
+      "passes": false
+    },
+    {
+      "id": 2,
+      "title": "Add a verification gate + monitoring",
+      "description": "pipeline/load.py currently writes status: SUCCESS to monitoring/run_log.jsonl as soon as the append finishes, with no check that the data it just wrote is actually correct. Wire checks/quality_checks.py into the pipeline (or a wrapper around it) so a run is only logged as SUCCESS once the checks pass; otherwise log FAILED with the names of the checks that failed.",
+      "verify": "after an intentionally-broken run, monitoring/run_log.jsonl contains a FAILED entry naming the failed checks, and a genuinely clean run logs SUCCESS",
+      "passes": false
+    }
+  ]
+}
