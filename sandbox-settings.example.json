@@ -1,0 +1,21 @@
+{
+  "filesystem": {
+    "allowWrite": [
+      "<path-to-your-clone-of-sales-pipeline>",
+      "~/.claude",
+      "~/.claude.json",
+      "/tmp",
+      "/private/tmp"
+    ],
+    "denyRead": [],
+    "denyWrite": []
+  },
+  "network": {
+    "allowedDomains": [
+      "api.anthropic.com",
+      "claude.ai",
+      "platform.claude.com"
+    ],
+    "deniedDomains": []
+  }
+}

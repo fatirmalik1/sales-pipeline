@@ -6,6 +6,6 @@ __pycache__/
 # this directory before rehearsing — gitignore keeps them untracked (so
 # `git status` stays clean) and protects them from reset_demo.sh's own
 # `git clean -fd` (which never removes gitignored files without -x).
-ralph_loop.sh
 reset_demo.sh
 SANDBOX-SETUP.md
+.claude/
